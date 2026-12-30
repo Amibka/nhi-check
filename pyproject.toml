@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nhi-scan"
+version = "0.1.0"
+description = "Read-only Zero-Secret CLI scanner for GitHub organization Non-Human Identities (SOC 2 CC6.2)"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.27.2",
+    "pydantic>=2.9.0",
+    "rich>=13.8.0",
+    "typer>=0.12.5",
+]
+
+[project.scripts]
+nhi-scan = "nhi_scan.cli:app"
+
+[dependency-groups]
+dev = [
+    "bandit[toml]>=1.7.9",
+    "mypy>=1.11.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "respx>=0.21.1",
+    "ruff>=0.6.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nhi_scan"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/nhi_scan/cli.py" = ["B008"]
+"src/nhi_scan/demo.py" = ["S106"]
+"tests/*" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
