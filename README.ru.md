@@ -4,7 +4,7 @@
 
 Read-only (строго `GET`), Zero-Secret CLI-сканер нечеловеческих идентичностей (fine-grained PAT, GitHub Apps, Deploy Keys) в GitHub-организациях с детерминированным скорингом рисков и SHA-256 пред-аудиторскими артефактами для SOC 2 CC6.2.
 
-![nhi-check terminal output](docs/screenshot.jpg)
+![nhi-check terminal output](docs/screenshot.png)
 
 ## Быстрый старт
 
