@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "nhi-scan"
+name = "nhi-check"
 version = "0.1.0"
 description = "Read-only Zero-Secret CLI scanner for GitHub organization Non-Human Identities (SOC 2 CC6.2)"
 requires-python = ">=3.12"
@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.scripts]
-nhi-scan = "nhi_scan.cli:app"
+nhi-check = "nhi_check.cli:app"
 
 [dependency-groups]
 dev = [
@@ -28,7 +28,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/nhi_scan"]
+packages = ["src/nhi_check"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
@@ -43,8 +43,8 @@ target-version = "py312"
 select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
 
 [tool.ruff.lint.per-file-ignores]
-"src/nhi_scan/cli.py" = ["B008"]
-"src/nhi_scan/demo.py" = ["S106"]
+"src/nhi_check/cli.py" = ["B008"]
+"src/nhi_check/demo.py" = ["S106"]
 "tests/*" = ["S101", "S105", "S106"]
 
 [tool.mypy]

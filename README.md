@@ -1,10 +1,10 @@
-# nhi-scan
+# nhi-check
 
 Languages: **English** | [Русский](README.ru.md)
 
 Read-only (`GET`-only), Zero-Secret CLI scanner for GitHub organization Non-Human Identities (fine-grained PATs, GitHub Apps, Deploy Keys) with deterministic risk scoring and SHA-256 pre-audit artifacts for SOC 2 CC6.2.
 
-![nhi-scan terminal output](docs/screenshot.jpg)
+![nhi-check terminal output](docs/screenshot.jpg)
 
 ## Quickstart
 
@@ -12,13 +12,13 @@ Local clone:
 
 ```bash
 uv sync
-uv run nhi-scan --demo
+uv run nhi-check --demo
 ```
 
 One-shot via `uvx` (without cloning):
 
 ```bash
-uvx --from git+https://github.com/Amibka/nhi-scan nhi-scan --demo
+uvx --from git+https://github.com/Amibka/nhi-check nhi-check --demo
 ```
 
 ## Live Scan & CI Gate
@@ -27,7 +27,7 @@ PowerShell:
 
 ```powershell
 $env:GITHUB_TOKEN = "<token>"
-uv run nhi-scan --org <org> --format md --output audit.md --fail-on high
+uv run nhi-check --org <org> --format md --output audit.md --fail-on high
 Remove-Item Env:GITHUB_TOKEN
 ```
 
@@ -35,7 +35,7 @@ Bash:
 
 ```bash
 export GITHUB_TOKEN="<token>"
-uv run nhi-scan --org <org> --format json --fail-on high
+uv run nhi-check --org <org> --format json --fail-on high
 unset GITHUB_TOKEN
 ```
 

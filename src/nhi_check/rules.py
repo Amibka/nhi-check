@@ -5,8 +5,8 @@ from __future__ import annotations
 import shlex
 from datetime import UTC, datetime, timedelta
 
-from nhi_scan import __version__
-from nhi_scan.models import (
+from nhi_check import __version__
+from nhi_check.models import (
     AppInstallation,
     FineGrainedPAT,
     NHIFinding,

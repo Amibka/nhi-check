@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
-from nhi_scan.models import (
+from nhi_check.models import (
     AppInstallation,
     DeployKey,
     EndpointWarning,

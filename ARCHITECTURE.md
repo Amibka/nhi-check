@@ -1,4 +1,4 @@
-# `nhi-scan` v0.1 Architecture
+# `nhi-check` v0.1 Architecture
 
 Languages: **English** | [Русский](ARCHITECTURE.ru.md)
 
@@ -43,13 +43,13 @@ flowchart LR
 
 | File | Responsibility |
 | --- | --- |
-| `src/nhi_scan/__init__.py` | Package version (`0.1.0`) |
-| `src/nhi_scan/models.py` | Immutable Pydantic v2 API schemas and domain models (`OrgSnapshot`, `NHIFinding`, `ScanReport`) |
-| `src/nhi_scan/client.py` | Read-only `GitHubReadOnlyClient` (`GET` only), `Link` pagination guards, rate limits, `403/404` degradation, schema validation |
-| `src/nhi_scan/demo.py` | Built-in realistic mock dataset for `--demo` |
-| `src/nhi_scan/rules.py` | Deterministic `0..100` risk scoring, Settings URLs, and quoted manual `gh api` commands |
-| `src/nhi_scan/reporter.py` | `rich` terminal rendering (escaped markup, `n/a`/`never`, `overflow="fold"`), `json`/`csv`/`md` export + `.sha256` |
-| `src/nhi_scan/cli.py` | `typer` CLI (`--org`, `--demo`, `--format`, `--output`, `--min-severity`, `--fail-on`) |
+| `src/nhi_check/__init__.py` | Package version (`0.1.0`) |
+| `src/nhi_check/models.py` | Immutable Pydantic v2 API schemas and domain models (`OrgSnapshot`, `NHIFinding`, `ScanReport`) |
+| `src/nhi_check/client.py` | Read-only `GitHubReadOnlyClient` (`GET` only), `Link` pagination guards, rate limits, `403/404` degradation, schema validation |
+| `src/nhi_check/demo.py` | Built-in realistic mock dataset for `--demo` |
+| `src/nhi_check/rules.py` | Deterministic `0..100` risk scoring, Settings URLs, and quoted manual `gh api` commands |
+| `src/nhi_check/reporter.py` | `rich` terminal rendering (escaped markup, `n/a`/`never`, `overflow="fold"`), `json`/`csv`/`md` export + `.sha256` |
+| `src/nhi_check/cli.py` | `typer` CLI (`--org`, `--demo`, `--format`, `--output`, `--min-severity`, `--fail-on`) |
 
 ---
 

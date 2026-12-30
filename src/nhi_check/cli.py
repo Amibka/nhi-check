@@ -1,4 +1,4 @@
-"""Typer CLI entrypoint for nhi-scan."""
+"""Typer CLI entrypoint for nhi-check."""
 
 from __future__ import annotations
 
@@ -12,11 +12,11 @@ from pydantic import SecretStr
 from rich.console import Console
 from rich.markup import escape
 
-from nhi_scan.client import GitHubAPIError, GitHubReadOnlyClient
-from nhi_scan.demo import build_demo_snapshot
-from nhi_scan.models import OrgSnapshot, Severity
-from nhi_scan.reporter import OutputFormat, export_report, render_terminal_report
-from nhi_scan.rules import build_scan_report
+from nhi_check.client import GitHubAPIError, GitHubReadOnlyClient
+from nhi_check.demo import build_demo_snapshot
+from nhi_check.models import OrgSnapshot, Severity
+from nhi_check.reporter import OutputFormat, export_report, render_terminal_report
+from nhi_check.rules import build_scan_report
 
 app = typer.Typer(
     add_completion=False,

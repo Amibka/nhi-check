@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
-from nhi_scan.models import (
+from nhi_check.models import (
     AppInstallation,
     DeployKey,
     FineGrainedPAT,
@@ -16,7 +16,7 @@ from nhi_scan.models import (
     RepoDeployKey,
     Severity,
 )
-from nhi_scan.rules import build_scan_report
+from nhi_check.rules import build_scan_report
 
 NOW = datetime(2026, 12, 30, 12, 0, 0, tzinfo=UTC)
 

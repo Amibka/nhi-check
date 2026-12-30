@@ -10,7 +10,7 @@ import pytest
 import respx
 from pydantic import SecretStr
 
-from nhi_scan.client import (
+from nhi_check.client import (
     DEFAULT_BASE_URL,
     AuthenticationError,
     GitHubAPIError,

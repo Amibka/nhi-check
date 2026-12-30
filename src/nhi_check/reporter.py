@@ -1,4 +1,4 @@
-"""Rich terminal output for nhi-scan reports."""
+"""Rich terminal output for nhi-check reports."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from rich.markup import escape
 from rich.panel import Panel
 from rich.table import Table
 
-from nhi_scan.models import NHIFinding, NHIType, ScanReport, Severity
+from nhi_check.models import NHIFinding, NHIType, ScanReport, Severity
 
 OutputFormat = Literal["json", "csv", "md"]
 _CLASSIC_PAT_NOTE = (
@@ -87,7 +87,7 @@ def render_terminal_report(
         f"[cyan]LOW:[/cyan] {counts['LOW']}  "
         f"[green]INFO:[/green] {counts['INFO']}"
     )
-    out.print(Panel(summary_text, title=f"nhi-scan v{report.scanner_version}", box=box.ROUNDED))
+    out.print(Panel(summary_text, title=f"nhi-check v{report.scanner_version}", box=box.ROUNDED))
 
     if report.warnings:
         warn_lines = [
@@ -223,7 +223,7 @@ def _render_md(report: ScanReport) -> str:
         f"# NHI Pre-Audit Report - `{report.organization}`",
         "",
         f"- **Control:** SOC 2 {report.soc2_control}",
-        f"- **Scanner:** `nhi-scan` v{report.scanner_version}",
+        f"- **Scanner:** `nhi-check` v{report.scanner_version}",
         f"- **Generated (UTC):** `{_iso_or_empty(report.generated_at_utc)}`",
         f"- **Mode:** `{report.mode}`",
         f"- **Active Members:** {members}",

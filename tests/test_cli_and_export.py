@@ -13,10 +13,10 @@ import respx
 from rich.console import Console
 from typer.testing import CliRunner
 
-from nhi_scan.cli import app
-from nhi_scan.client import DEFAULT_BASE_URL
-from nhi_scan.demo import build_demo_snapshot
-from nhi_scan.models import (
+from nhi_check.cli import app
+from nhi_check.client import DEFAULT_BASE_URL
+from nhi_check.demo import build_demo_snapshot
+from nhi_check.models import (
     EndpointWarning,
     FineGrainedPAT,
     GitHubUser,
@@ -28,8 +28,8 @@ from nhi_scan.models import (
     ScanReport,
     Severity,
 )
-from nhi_scan.reporter import _render_csv, _render_md, render_terminal_report
-from nhi_scan.rules import build_scan_report
+from nhi_check.reporter import _render_csv, _render_md, render_terminal_report
+from nhi_check.rules import build_scan_report
 
 runner = CliRunner()
 

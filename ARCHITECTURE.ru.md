@@ -1,4 +1,4 @@
-# Архитектура `nhi-scan` v0.1
+# Архитектура `nhi-check` v0.1
 
 Языки: [English](ARCHITECTURE.md) | **Русский**
 
@@ -43,13 +43,13 @@ flowchart LR
 
 | Файл | Назначение |
 | --- | --- |
-| `src/nhi_scan/__init__.py` | Версия пакета (`0.1.0`) |
-| `src/nhi_scan/models.py` | Неизменяемые Pydantic v2 схемы API и доменные модели (`OrgSnapshot`, `NHIFinding`, `ScanReport`) |
-| `src/nhi_scan/client.py` | Read-only `GitHubReadOnlyClient` (`GET` only), защита пагинации `Link`, rate limits, деградация `403/404`, валидация схем |
-| `src/nhi_scan/demo.py` | Встроенные реалистичные мок-ответы API для `--demo` |
-| `src/nhi_scan/rules.py` | Детерминированный скоринг `0..100`, ссылки и экранированные ручные `gh api` команды |
-| `src/nhi_scan/reporter.py` | Вывод таблицы через `rich` (экранирование разметки, `n/a`/`never`, `overflow="fold"`), экспорт `json`/`csv`/`md` + `.sha256` |
-| `src/nhi_scan/cli.py` | `typer` CLI (`--org`, `--demo`, `--format`, `--output`, `--min-severity`, `--fail-on`) |
+| `src/nhi_check/__init__.py` | Версия пакета (`0.1.0`) |
+| `src/nhi_check/models.py` | Неизменяемые Pydantic v2 схемы API и доменные модели (`OrgSnapshot`, `NHIFinding`, `ScanReport`) |
+| `src/nhi_check/client.py` | Read-only `GitHubReadOnlyClient` (`GET` only), защита пагинации `Link`, rate limits, деградация `403/404`, валидация схем |
+| `src/nhi_check/demo.py` | Встроенные реалистичные мок-ответы API для `--demo` |
+| `src/nhi_check/rules.py` | Детерминированный скоринг `0..100`, ссылки и экранированные ручные `gh api` команды |
+| `src/nhi_check/reporter.py` | Вывод таблицы через `rich` (экранирование разметки, `n/a`/`never`, `overflow="fold"`), экспорт `json`/`csv`/`md` + `.sha256` |
+| `src/nhi_check/cli.py` | `typer` CLI (`--org`, `--demo`, `--format`, `--output`, `--min-severity`, `--fail-on`) |
 
 ---
 

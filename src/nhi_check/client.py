@@ -11,8 +11,8 @@ from typing import Any, Self
 import httpx
 from pydantic import BaseModel, SecretStr, ValidationError
 
-from nhi_scan import __version__
-from nhi_scan.models import (
+from nhi_check import __version__
+from nhi_check.models import (
     AppInstallation,
     DeployKey,
     EndpointWarning,
@@ -128,7 +128,7 @@ class GitHubReadOnlyClient:
             headers={
                 "Accept": "application/vnd.github+json",
                 "X-GitHub-Api-Version": GITHUB_API_VERSION,
-                "User-Agent": f"nhi-scan/{__version__}",
+                "User-Agent": f"nhi-check/{__version__}",
             },
             timeout=timeout,
             follow_redirects=False,
